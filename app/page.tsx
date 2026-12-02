@@ -18,12 +18,14 @@ import {
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Bed Sheets With a Removable Bottom Sheet",
-  description:
-    "A patented two-part bed sheet system: the fitted base stays on the mattress, and the removable bottom sheet snaps off and on in seconds.",
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    description:
+      "The BackEasy Sheets Bedding System features a removable bottom sheet that snaps on and off in seconds—so you can change your bed the easy way.",
+    path: "/",
+  }),
+  title: `${siteConfig.brandName} — Change your sheets the easy way. Made for real life.`,
+};
 
 /** Hero photograph. Declared once so both renderings share one description. */
 const heroPhoto: Photo = {
@@ -81,26 +83,6 @@ const lifestylePanels: {
   },
 ];
 
-/**
- * The layers called out on the system diagram. `leader` is the vertical
- * position of that callout's leader line in the artwork, as a percentage of
- * the image height, so each label is pinned to the dot that points at it.
- */
-const systemLayers = [
-  { title: "Pillowcases (2)", copy: "Included.", leader: "20.7%" },
-  { title: "Top Sheet (1)", copy: "Included.", leader: "35.4%" },
-  {
-    title: "Removable Bottom Sheets (2)",
-    copy: "Snaps onto the fitted base.",
-    leader: "49.6%",
-  },
-  {
-    title: "Fitted Base (1)",
-    copy: "Stays on the mattress.",
-    leader: "64.8%",
-  },
-];
-
 export default function HomePage() {
   return (
     <>
@@ -117,9 +99,7 @@ export default function HomePage() {
               The {siteConfig.brandShort}
               <Trademark /> {siteConfig.brandSubtitle} features a removable
               bottom sheet that snaps on and off in seconds—so you can change
-              your bed the easy way. The fitted mattress base sheet stays where
-              it is, so changing the bed no longer means pulling a conventional
-              fitted sheet off the mattress and stretching a fresh one back on.
+              your bed the easy way.
             </p>
             <div className="mt-8">
               <BenefitStrip items={heroBenefits} />
@@ -223,53 +203,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Two-part system — the artwork carries no text, so the callouts render
-          as live, editable text. On wide blocks each callout is pinned to the
-          leader line its dot sits on in the artwork; below that they stack. */}
+      {/* Two-part system — the artwork carries its own callout labels. */}
       <Section
         background="cream"
         eyebrow="A better way to bed."
         title="The two-part system that stays put."
-        intro="The fitted base stays securely on your mattress. The removable bottom sheet is the layer you lie on, and it is the only part that comes off to be washed—no stripping and re-fitting a conventional fitted sheet. It's that simple."
+        intro="The fitted base stays securely on your mattress. The removable bottom sheet is what gets changed. It's that simple."
       >
-        <div className="@container">
-          <div className="relative">
-            <div className="@lg:w-[58%]">
-              <PlaceholderImage
-                src="/placeholders/system-diagram-color.webp"
-                alt="Exploded view of the bedding system: two pillowcases and a top sheet rest over two removable bottom sheets that snap onto a fitted base, which stays on the mattress."
-                width={1180}
-                height={941}
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="rounded-none"
-              />
-            </div>
-            <dl className="mt-10 space-y-8 @lg:mt-0 @lg:space-y-0 @lg:text-[clamp(0.625rem,0.2rem+1.35cqw,0.875rem)]">
-              {systemLayers.map((layer) => (
-                <div
-                  key={layer.title}
-                  style={{ top: layer.leader }}
-                  className="border-l-2 border-slate pl-5 @lg:absolute @lg:left-[62%] @lg:right-0 @lg:-translate-y-1/2 @lg:pl-[1.2em]"
-                >
-                  <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-charcoal @lg:text-[1em] @lg:leading-tight @lg:tracking-[0.09em]">
-                    {layer.title}
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-warmgray @lg:mt-[0.35em] @lg:text-[0.95em] @lg:leading-snug">
-                    {layer.copy}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {systemLayers.map((layer) => (
-              <span
-                key={layer.title}
-                aria-hidden="true"
-                style={{ top: layer.leader }}
-                className="absolute left-[58%] hidden h-px w-[4%] bg-slate @lg:block"
-              />
-            ))}
-          </div>
-        </div>
+        <PlaceholderImage
+          src="/placeholders/system-diagram-labeled.webp"
+          alt="BackEasy Sheets exploded view: two pillowcases and a top sheet rest over two removable bottom sheets that snap onto a fitted base, which stays on the mattress."
+          width={1672}
+          height={941}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          className="rounded-none"
+        />
       </Section>
 
       {/* The bedding system: what comes in the system, then what it fits */}
