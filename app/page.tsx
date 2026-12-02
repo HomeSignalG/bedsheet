@@ -82,26 +82,22 @@ const lifestylePanels: {
 ];
 
 /**
- * The three layers called out on the two-part system diagram. `leader` is the
- * vertical position of that callout's leader line in the artwork, as a
- * percentage of the image height, so the label can be pinned to the dot that
- * points at its layer.
+ * The layers called out on the system diagram. `leader` is the vertical
+ * position of that callout's leader line in the artwork, as a percentage of
+ * the image height, so each label is pinned to the dot that points at it.
  */
 const systemLayers = [
+  { title: "Pillowcases (2)", copy: "Included.", leader: "20.7%" },
+  { title: "Top Sheet (1)", copy: "Included.", leader: "35.4%" },
   {
-    title: "Removable Bottom Sheet",
-    copy: "Snaps on and off in seconds.",
-    leader: "8.58%",
+    title: "Removable Bottom Sheets (2)",
+    copy: "Snaps onto the fitted base.",
+    leader: "49.6%",
   },
   {
-    title: "Fitted Base",
-    copy: "Stays on your mattress securely.",
-    leader: "24.38%",
-  },
-  {
-    title: "Mattress",
-    copy: "Your mattress. The foundation that supports you.",
-    leader: "45.88%",
+    title: "Fitted Base (1)",
+    copy: "Stays on the mattress.",
+    leader: "64.8%",
   },
 ];
 
@@ -227,30 +223,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Two-part system — the diagram artwork carries no text, so the
-          heading, copy and callouts render as live, editable text. On large
-          screens each callout is pinned to the leader line its dot sits on in
-          the artwork, so every label lines up with the layer it names. */}
+      {/* Two-part system — the artwork carries no text, so the callouts render
+          as live, editable text. On wide blocks each callout is pinned to the
+          leader line its dot sits on in the artwork; below that they stack. */}
       <Section
         background="cream"
         eyebrow="A better way to bed."
         title="The two-part system that stays put."
         intro="The fitted base stays securely on your mattress. The removable bottom sheet is the layer you lie on, and it is the only part that comes off to be washed—no stripping and re-fitting a conventional fitted sheet. It's that simple."
       >
-        {/* Container queries, not viewport ones: the callouts belong beside the
-            artwork whenever this block is wide enough to hold both, including
-            in a narrow preview panel. Below that they stack. The label type
-            scales with the block so the three pinned callouts never grow tall
-            enough to collide — their leader lines sit 15.8% of the artwork's
-            height apart at the closest point. */}
         <div className="@container">
           <div className="relative">
             <div className="@lg:w-[58%]">
               <PlaceholderImage
-                src="/placeholders/system-diagram-full.webp"
-                alt="Exploded diagram of the two-part system: a removable bottom sheet with snap fasteners lifts away from a fitted base, which stays on the mattress and its foundation below."
-                width={1265}
-                height={1010}
+                src="/placeholders/system-diagram-color.webp"
+                alt="Exploded view of the bedding system: two pillowcases and a top sheet rest over two removable bottom sheets that snap onto a fitted base, which stays on the mattress."
+                width={1180}
+                height={941}
                 sizes="(min-width: 1024px) 640px, 100vw"
                 className="rounded-none"
               />
@@ -271,8 +260,6 @@ export default function HomePage() {
                 </div>
               ))}
             </dl>
-            {/* Carries each leader line across the gutter, from the edge of the
-                artwork to the label that names the layer it points at. */}
             {systemLayers.map((layer) => (
               <span
                 key={layer.title}
