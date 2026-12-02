@@ -83,30 +83,6 @@ const lifestylePanels: {
   },
 ];
 
-/**
- * The three layers called out on the two-part system diagram. `leader` is the
- * vertical position of that callout's leader line in the artwork, as a
- * percentage of the image height, so the label can be pinned to the dot that
- * points at its layer.
- */
-const systemLayers = [
-  {
-    title: "Removable Bottom Sheet",
-    copy: "Snaps on and off in seconds.",
-    leader: "8.58%",
-  },
-  {
-    title: "Fitted Base",
-    copy: "Stays on your mattress securely.",
-    leader: "24.38%",
-  },
-  {
-    title: "Mattress",
-    copy: "Your mattress. The foundation that supports you.",
-    leader: "45.88%",
-  },
-];
-
 export default function HomePage() {
   return (
     <>
@@ -227,62 +203,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Two-part system — the diagram artwork carries no text, so the
-          heading, copy and callouts render as live, editable text. On large
-          screens each callout is pinned to the leader line its dot sits on in
-          the artwork, so every label lines up with the layer it names. */}
+      {/* Two-part system — the artwork carries its own callout labels. */}
       <Section
         background="cream"
         eyebrow="A better way to bed."
         title="The two-part system that stays put."
         intro="The fitted base stays securely on your mattress. The removable bottom sheet is what gets changed. It's that simple."
       >
-        {/* Container queries, not viewport ones: the callouts belong beside the
-            artwork whenever this block is wide enough to hold both, including
-            in a narrow preview panel. Below that they stack. The label type
-            scales with the block so the three pinned callouts never grow tall
-            enough to collide — their leader lines sit 15.8% of the artwork's
-            height apart at the closest point. */}
-        <div className="@container">
-          <div className="relative">
-            <div className="@lg:w-[58%]">
-              <PlaceholderImage
-                src="/placeholders/system-diagram-full.webp"
-                alt="Exploded diagram of the two-part system: a removable bottom sheet with snap fasteners lifts away from a fitted base, which stays on the mattress and its foundation below."
-                width={1265}
-                height={1010}
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="rounded-none"
-              />
-            </div>
-            <dl className="mt-10 space-y-8 @lg:mt-0 @lg:space-y-0 @lg:text-[clamp(0.625rem,0.2rem+1.35cqw,0.875rem)]">
-              {systemLayers.map((layer) => (
-                <div
-                  key={layer.title}
-                  style={{ top: layer.leader }}
-                  className="border-l-2 border-slate pl-5 @lg:absolute @lg:left-[62%] @lg:right-0 @lg:-translate-y-1/2 @lg:pl-[1.2em]"
-                >
-                  <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-charcoal @lg:text-[1em] @lg:leading-tight @lg:tracking-[0.09em]">
-                    {layer.title}
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-warmgray @lg:mt-[0.35em] @lg:text-[0.95em] @lg:leading-snug">
-                    {layer.copy}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {/* Carries each leader line across the gutter, from the edge of the
-                artwork to the label that names the layer it points at. */}
-            {systemLayers.map((layer) => (
-              <span
-                key={layer.title}
-                aria-hidden="true"
-                style={{ top: layer.leader }}
-                className="absolute left-[58%] hidden h-px w-[4%] bg-slate @lg:block"
-              />
-            ))}
-          </div>
-        </div>
+        <PlaceholderImage
+          src="/placeholders/system-diagram-color.webp"
+          alt="BackEasy Sheets exploded view: two pillowcases and a top sheet rest over two removable bottom sheets that snap onto a fitted base, which stays on the mattress."
+          width={1672}
+          height={941}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          className="rounded-none"
+        />
       </Section>
 
       {/* The bedding system: what comes in the system, then what it fits */}
