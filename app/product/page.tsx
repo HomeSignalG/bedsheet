@@ -4,6 +4,7 @@ import PatentBadge from "@/components/PatentBadge";
 import HeroPhoto from "@/components/HeroPhoto";
 import StepCards from "@/components/StepCards";
 import CtaBand from "@/components/CtaBand";
+import DemoVideo from "@/components/DemoVideo";
 import SpecTable from "@/components/SpecTable";
 import WhatsIncluded from "@/components/WhatsIncluded";
 import ColorSwatches from "@/components/ColorSwatches";
@@ -189,6 +190,19 @@ export default function ProductPage() {
             />
           </dl>
         </HeroPhoto>
+      </section>
+
+      {/* Demonstration video */}
+      <section aria-labelledby="video-heading" className="bg-ivory px-6 py-20 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <h2
+            id="video-heading"
+            className="mb-10 text-lg font-semibold uppercase tracking-[0.14em] text-charcoal"
+          >
+            See the BackEasy Difference.
+          </h2>
+          <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
+        </div>
       </section>
 
       {/* Feature cards */}
