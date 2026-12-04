@@ -132,11 +132,13 @@ export default function HomePage() {
         </HeroPhoto>
       </section>
 
+      {/* Demonstration video — its own section */}
+      <Section background="ivory">
+        <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
+      </Section>
+
       {/* Three-step process */}
-      <Section background="ivory" labelledBy="steps-heading">
-        <div className="mb-12">
-          <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
-        </div>
+      <Section background="cream" labelledBy="steps-heading">
         <h2
           id="steps-heading"
           className="mb-12 text-center text-lg font-semibold uppercase tracking-[0.14em] text-charcoal"
@@ -168,7 +170,7 @@ export default function HomePage() {
       </Section>
 
       {/* Lifestyle panels */}
-      <section aria-label="Everyday benefits" className="bg-cream px-6 py-16 sm:px-8">
+      <section aria-label="Everyday benefits" className="bg-ivory px-6 py-16 sm:px-8">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
           {lifestylePanels.map((panel) => (
             <figure
