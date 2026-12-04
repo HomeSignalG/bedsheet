@@ -6,6 +6,7 @@ import BeddingSystemSection from "@/components/BeddingSystemSection";
 import PatentBadge from "@/components/PatentBadge";
 import StepCards from "@/components/StepCards";
 import CtaBand from "@/components/CtaBand";
+import DemoVideo from "@/components/DemoVideo";
 import HeroPhoto from "@/components/HeroPhoto";
 import PlaceholderImage, { type Photo } from "@/components/PlaceholderImage";
 import Trademark from "@/components/Trademark";
@@ -139,6 +140,9 @@ export default function HomePage() {
         >
           Change your bottom sheet in seconds.
         </h2>
+        <div className="mb-12">
+          <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
+        </div>
         <StepCards
           steps={[
             {
