@@ -134,15 +134,15 @@ export default function HomePage() {
 
       {/* Three-step process */}
       <Section background="ivory" labelledBy="steps-heading">
+        <div className="mb-12">
+          <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
+        </div>
         <h2
           id="steps-heading"
           className="mb-12 text-center text-lg font-semibold uppercase tracking-[0.14em] text-charcoal"
         >
           Change your bottom sheet in seconds.
         </h2>
-        <div className="mb-12">
-          <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
-        </div>
         <StepCards
           steps={[
             {
