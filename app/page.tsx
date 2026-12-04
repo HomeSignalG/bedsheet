@@ -133,9 +133,12 @@ export default function HomePage() {
       </section>
 
       {/* Demonstration video — its own section */}
-      <Section background="ivory">
-        <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
-      </Section>
+      {/* Padding is half of Section's default (py-20 md:py-28). */}
+      <section className="bg-ivory px-6 py-10 sm:px-8 md:py-14">
+        <div className="mx-auto max-w-6xl">
+          <DemoVideo label="Demonstration of removing, washing and reattaching the BackEasy bottom sheet" />
+        </div>
+      </section>
 
       {/* Three-step process */}
       <Section background="cream" labelledBy="steps-heading">

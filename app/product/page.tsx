@@ -193,7 +193,7 @@ export default function ProductPage() {
       </section>
 
       {/* Demonstration video */}
-      <section aria-labelledby="video-heading" className="bg-ivory px-6 py-20 sm:px-8">
+      <section aria-labelledby="video-heading" className="bg-ivory px-6 py-10 sm:px-8">
         <div className="mx-auto max-w-6xl">
           <h2
             id="video-heading"
